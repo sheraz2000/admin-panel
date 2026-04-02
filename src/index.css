@@ -1,0 +1,463 @@
+@import "tailwindcss";
+
+:root {
+  --admin-bg: 241 247 255;
+  --admin-surface: 255 255 255;
+  --admin-surface-soft: 229 240 255;
+  --admin-surface-soft-strong: 212 228 248;
+  --admin-border: 198 218 244;
+  --admin-border-strong: 164 194 231;
+  --admin-text: 15 23 42;
+  --admin-text-muted-strong: 71 85 105;
+  --admin-text-muted: 94 112 136;
+  --admin-text-soft: 145 161 183;
+  --admin-text-softer: 191 205 224;
+  --admin-primary: 27 110 194;
+  --admin-primary-hover: 23 90 160;
+  --admin-primary-strong: 13 52 110;
+  --admin-primary-soft: 212 232 255;
+  --admin-sidebar: 9 31 58;
+  --admin-overlay: 2 6 23;
+  --admin-gradient-from: 88 182 255;
+  --admin-gradient-via: 27 110 194;
+  --admin-gradient-to: 13 52 110;
+  --admin-motion-duration: 200ms;
+  --admin-motion-duration-fast: 150ms;
+  --admin-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --admin-hover-shadow-soft: 0 10px 20px -18px rgb(var(--admin-overlay) / 0.16);
+  --admin-hover-shadow-card: 0 16px 30px -24px rgb(var(--admin-overlay) / 0.18);
+  --admin-hover-shadow-accent: 0 14px 26px -20px rgb(var(--admin-primary) / 0.24);
+}
+
+:root[data-admin-theme="emerald"] {
+  --admin-bg: 241 251 246;
+  --admin-surface-soft: 226 246 235;
+  --admin-surface-soft-strong: 206 236 220;
+  --admin-border: 188 226 204;
+  --admin-border-strong: 143 203 171;
+  --admin-text: 18 43 34;
+  --admin-text-muted-strong: 45 90 72;
+  --admin-text-muted: 73 110 92;
+  --admin-text-soft: 118 153 136;
+  --admin-text-softer: 182 209 195;
+  --admin-primary: 22 155 107;
+  --admin-primary-hover: 18 125 87;
+  --admin-primary-strong: 11 94 65;
+  --admin-primary-soft: 210 246 229;
+  --admin-sidebar: 11 54 38;
+  --admin-gradient-from: 76 212 162;
+  --admin-gradient-via: 22 155 107;
+  --admin-gradient-to: 11 94 65;
+}
+
+:root[data-admin-theme="sunset"] {
+  --admin-bg: 255 248 241;
+  --admin-surface-soft: 255 236 218;
+  --admin-surface-soft-strong: 255 223 194;
+  --admin-border: 242 208 174;
+  --admin-border-strong: 225 176 117;
+  --admin-text: 71 35 10;
+  --admin-text-muted-strong: 122 69 26;
+  --admin-text-muted: 145 92 47;
+  --admin-text-soft: 184 133 92;
+  --admin-text-softer: 229 190 160;
+  --admin-primary: 234 127 27;
+  --admin-primary-hover: 202 104 12;
+  --admin-primary-strong: 138 67 8;
+  --admin-primary-soft: 255 232 206;
+  --admin-sidebar: 68 38 16;
+  --admin-gradient-from: 255 186 105;
+  --admin-gradient-via: 234 127 27;
+  --admin-gradient-to: 138 67 8;
+}
+
+:root[data-admin-theme="rose"] {
+  --admin-bg: 255 245 248;
+  --admin-surface-soft: 255 228 236;
+  --admin-surface-soft-strong: 255 214 226;
+  --admin-border: 242 191 208;
+  --admin-border-strong: 224 145 174;
+  --admin-text: 77 22 44;
+  --admin-text-muted-strong: 119 43 71;
+  --admin-text-muted: 145 64 90;
+  --admin-text-soft: 182 116 143;
+  --admin-text-softer: 227 188 203;
+  --admin-primary: 217 72 123;
+  --admin-primary-hover: 184 51 101;
+  --admin-primary-strong: 127 31 69;
+  --admin-primary-soft: 255 220 233;
+  --admin-sidebar: 60 24 40;
+  --admin-gradient-from: 255 145 182;
+  --admin-gradient-via: 217 72 123;
+  --admin-gradient-to: 127 31 69;
+}
+
+:root[data-admin-theme="indigo"] {
+  --admin-bg: 243 244 255;
+  --admin-surface-soft: 229 231 255;
+  --admin-surface-soft-strong: 214 218 255;
+  --admin-border: 196 202 245;
+  --admin-border-strong: 151 160 230;
+  --admin-text: 30 34 86;
+  --admin-text-muted-strong: 64 70 132;
+  --admin-text-muted: 86 91 156;
+  --admin-text-soft: 124 129 182;
+  --admin-text-softer: 186 191 230;
+  --admin-primary: 90 83 235;
+  --admin-primary-hover: 75 68 212;
+  --admin-primary-strong: 47 42 138;
+  --admin-primary-soft: 224 223 255;
+  --admin-sidebar: 29 31 72;
+  --admin-gradient-from: 143 147 255;
+  --admin-gradient-via: 90 83 235;
+  --admin-gradient-to: 47 42 138;
+}
+
+:root[data-admin-theme="black"] {
+  --admin-bg: 26 26 26;
+  --admin-surface: 20 20 20;
+  --admin-surface-soft: 35 35 35;
+  --admin-surface-soft-strong: 45 45 45;
+  --admin-border: 55 55 55;
+  --admin-border-strong: 75 75 75;
+  --admin-text: 255 255 255;
+  --admin-text-muted-strong: 200 200 200;
+  --admin-text-muted: 180 180 180;
+  --admin-text-soft: 140 140 140;
+  --admin-text-softer: 100 100 100;
+  --admin-primary: 255 255 255;
+  --admin-primary-hover: 240 240 240;
+  --admin-primary-strong: 220 220 220;
+  --admin-primary-soft: 50 50 50;
+  --admin-sidebar: 15 15 15;
+  --admin-overlay: 0 0 0;
+  --admin-gradient-from: 255 255 255;
+  --admin-gradient-via: 220 220 220;
+  --admin-gradient-to: 150 150 150;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100%;
+  background-color: rgb(var(--admin-bg));
+  color: rgb(var(--admin-text));
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.sidebar-scrollbar-hidden,
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sidebar-scrollbar-hidden::-webkit-scrollbar,
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-panel [data-hover],
+.admin-panel input:not([type="checkbox"]):not([type="radio"]),
+.admin-panel select,
+.admin-panel textarea {
+  transition:
+    transform var(--admin-motion-duration) var(--admin-motion-ease),
+    box-shadow var(--admin-motion-duration) var(--admin-motion-ease),
+    border-color var(--admin-motion-duration-fast) ease,
+    background-color var(--admin-motion-duration-fast) ease,
+    color var(--admin-motion-duration-fast) ease,
+    opacity var(--admin-motion-duration-fast) ease;
+  transform-origin: center;
+}
+
+.admin-panel [data-hover="row"] > td {
+  transition: transform var(--admin-motion-duration) var(--admin-motion-ease);
+}
+
+.admin-panel button,
+.admin-panel a,
+.admin-panel input,
+.admin-panel select,
+.admin-panel textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-panel [data-hover="card"]:hover {
+    transform: translateY(-3px);
+    border-color: rgb(var(--admin-border-strong) / 0.82);
+    box-shadow: var(--admin-hover-shadow-card);
+  }
+
+  .admin-panel [data-hover="surface"]:hover,
+  .admin-panel [data-hover="field"]:hover {
+    transform: translateY(-1px);
+    border-color: rgb(var(--admin-border-strong) / 0.76);
+    box-shadow: var(--admin-hover-shadow-soft);
+  }
+
+  .admin-panel [data-hover="button"]:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: var(--admin-hover-shadow-soft);
+  }
+
+  .admin-panel [data-hover="button"][data-hover-tone="primary"]:not(:disabled):hover,
+  .admin-panel [data-hover="button"][data-hover-tone="secondary"]:not(:disabled):hover,
+  .admin-panel [data-hover="button"][data-hover-tone="danger"]:not(:disabled):hover {
+    box-shadow: var(--admin-hover-shadow-accent);
+  }
+
+  .admin-panel [data-hover="nav"]:hover {
+    transform: translateX(3px);
+    box-shadow: 0 12px 20px -18px rgb(var(--admin-overlay) / 0.28);
+  }
+
+  .admin-panel [data-hover="row"]:hover > td {
+    transform: translateX(3px);
+  }
+
+  .admin-panel input:not([type="checkbox"]):not([type="radio"]):hover,
+  .admin-panel select:hover,
+  .admin-panel textarea:hover {
+    border-color: rgb(var(--admin-border-strong) / 0.78);
+    box-shadow: 0 8px 18px -18px rgb(var(--admin-overlay) / 0.12);
+  }
+}
+
+.admin-panel [data-hover]:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.admin-panel [data-hover="nav"]:active:not(:disabled) {
+  transform: translateX(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .admin-panel [data-hover],
+  .admin-panel [data-hover="row"] > td,
+  .admin-panel input:not([type="checkbox"]):not([type="radio"]),
+  .admin-panel select,
+  .admin-panel textarea {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .admin-panel [data-hover]:hover,
+  .admin-panel [data-hover]:active,
+  .admin-panel [data-hover="row"]:hover > td,
+  .admin-panel input:not([type="checkbox"]):not([type="radio"]):hover,
+  .admin-panel select:hover,
+  .admin-panel textarea:hover {
+    transform: none;
+  }
+}
+
+::selection {
+  background-color: rgb(var(--admin-primary) / 0.18);
+  color: rgb(var(--admin-text));
+}
+
+:root .bg-\[\#0b1220\] {
+  background-color: rgb(var(--admin-sidebar));
+}
+
+:root .bg-white {
+  background-color: rgb(var(--admin-surface));
+}
+
+:root .bg-white\/5 {
+  background-color: rgb(255 255 255 / 0.05);
+}
+
+:root .bg-white\/10 {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+:root .bg-slate-50 {
+  background-color: rgb(var(--admin-surface-soft));
+}
+
+:root .bg-slate-50\/70 {
+  background-color: rgb(var(--admin-surface-soft) / 0.7);
+}
+
+:root .bg-slate-50\/95 {
+  background-color: rgb(var(--admin-surface-soft) / 0.95);
+}
+
+:root .bg-slate-100,
+:root .bg-zinc-100 {
+  background-color: rgb(var(--admin-surface-soft-strong));
+}
+
+:root .bg-slate-800 {
+  background-color: rgb(var(--admin-primary-hover));
+}
+
+:root .bg-slate-900 {
+  background-color: rgb(var(--admin-primary-strong));
+}
+
+:root .bg-cyan-600 {
+  background-color: rgb(var(--admin-primary));
+}
+
+:root .bg-slate-950 {
+  background-color: rgb(var(--admin-sidebar));
+}
+
+:root .bg-slate-950\/50 {
+  background-color: rgb(var(--admin-overlay) / 0.5);
+}
+
+:root .bg-slate-950\/55 {
+  background-color: rgb(var(--admin-overlay) / 0.55);
+}
+
+:root .text-slate-900,
+:root .text-slate-800 {
+  color: rgb(var(--admin-text));
+}
+
+:root .text-slate-700,
+:root .text-zinc-700 {
+  color: rgb(var(--admin-text-muted-strong));
+}
+
+:root .text-slate-600,
+:root .text-slate-500 {
+  color: rgb(var(--admin-text-muted));
+}
+
+:root .text-slate-400 {
+  color: rgb(var(--admin-text-soft));
+}
+
+:root .text-slate-300 {
+  color: rgb(var(--admin-text-softer));
+}
+
+:root .text-sky-200 {
+  color: rgb(var(--admin-primary-soft));
+}
+
+:root .border-slate-100 {
+  border-color: rgb(var(--admin-border) / 0.65);
+}
+
+:root .border-slate-200 {
+  border-color: rgb(var(--admin-border));
+}
+
+:root .border-slate-200\/70 {
+  border-color: rgb(var(--admin-border) / 0.7);
+}
+
+:root .border-slate-300 {
+  border-color: rgb(var(--admin-border-strong));
+}
+
+:root .border-slate-900 {
+  border-color: rgb(var(--admin-primary-strong));
+}
+
+:root .border-cyan-600 {
+  border-color: rgb(var(--admin-primary));
+}
+
+:root .shadow-cyan-500\/20 {
+  --tw-shadow-color: rgb(var(--admin-primary) / 0.2);
+}
+
+:root .shadow-slate-900\/10 {
+  --tw-shadow-color: rgb(var(--admin-primary-strong) / 0.12);
+}
+
+:root .shadow-slate-950\/10 {
+  --tw-shadow-color: rgb(var(--admin-overlay) / 0.12);
+}
+
+:root .shadow-slate-950\/20 {
+  --tw-shadow-color: rgb(var(--admin-overlay) / 0.22);
+}
+
+:root .hover\:bg-slate-50:hover {
+  background-color: rgb(var(--admin-surface-soft));
+}
+
+:root .hover\:bg-slate-50\/70:hover {
+  background-color: rgb(var(--admin-surface-soft) / 0.7);
+}
+
+:root .hover\:bg-slate-100:hover {
+  background-color: rgb(var(--admin-surface-soft-strong));
+}
+
+:root .hover\:bg-slate-800:hover,
+:root .hover\:bg-cyan-700:hover {
+  background-color: rgb(var(--admin-primary-hover));
+}
+
+:root .hover\:border-slate-300:hover,
+:root .focus\:border-slate-300:focus,
+:root .focus-within\:border-slate-300:focus-within {
+  border-color: rgb(var(--admin-border-strong));
+}
+
+:root .hover\:text-slate-700:hover {
+  color: rgb(var(--admin-text-muted-strong));
+}
+
+:root .hover\:text-slate-900:hover {
+  color: rgb(var(--admin-text));
+}
+
+:root .focus\:ring-slate-200:focus,
+:root .focus\:ring-slate-300:focus {
+  --tw-ring-color: rgb(var(--admin-border-strong) / 0.45);
+}
+
+:root .ring-white {
+  --tw-ring-color: rgb(var(--admin-surface));
+}
+
+:root .placeholder\:text-slate-400::placeholder {
+  color: rgb(var(--admin-text-soft));
+}
+
+:root .from-cyan-400 {
+  --tw-gradient-from: rgb(var(--admin-gradient-from)) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(var(--admin-gradient-from) / 0) var(--tw-gradient-to-position);
+}
+
+:root .via-sky-500 {
+  --tw-gradient-via: rgb(var(--admin-gradient-via)) var(--tw-gradient-via-position);
+  --tw-gradient-via-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to);
+}
+
+:root .to-blue-600 {
+  --tw-gradient-to: rgb(var(--admin-gradient-to)) var(--tw-gradient-to-position);
+}
+
+:root .from-slate-900 {
+  --tw-gradient-from: rgb(var(--admin-primary-strong)) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(var(--admin-primary-strong) / 0) var(--tw-gradient-to-position);
+}
+
+:root .via-slate-800 {
+  --tw-gradient-via: rgb(var(--admin-primary-hover)) var(--tw-gradient-via-position);
+  --tw-gradient-via-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to);
+}
+
+:root .to-slate-900 {
+  --tw-gradient-to: rgb(var(--admin-primary-strong)) var(--tw-gradient-to-position);
+}

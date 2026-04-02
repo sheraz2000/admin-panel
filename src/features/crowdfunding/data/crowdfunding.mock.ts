@@ -1,0 +1,196 @@
+import type {
+  CampaignActivityRow,
+  CampaignApprovalItem,
+  CampaignStatusCardItem,
+  CrowdfundingMetric,
+} from "../types";
+
+export const crowdfundingOverviewMetrics: CrowdfundingMetric[] = [
+  {
+    id: "crowd-metric-1",
+    title: "Total Campaigns",
+    value: "4,280",
+    helperText: "All created crowdfunding campaigns",
+  },
+  {
+    id: "crowd-metric-2",
+    title: "Live Campaigns",
+    value: "612",
+    helperText: "Campaigns currently active and accepting backing",
+  },
+  {
+    id: "crowd-metric-3",
+    title: "Pending Approval",
+    value: "48",
+    helperText: "Campaigns awaiting admin review",
+  },
+  {
+    id: "crowd-metric-4",
+    title: "Funds Raised",
+    value: "$8.4M",
+    helperText: "Total amount raised across successful campaigns",
+  },
+  {
+    id: "crowd-metric-5",
+    title: "Backers",
+    value: "92,540",
+    helperText: "Users who supported one or more campaigns",
+  },
+  {
+    id: "crowd-metric-6",
+    title: "Reviews Submitted",
+    value: "12,906",
+    helperText: "Backer reviews across campaigns",
+  },
+];
+
+export const campaignStatusCards: CampaignStatusCardItem[] = [
+  {
+    id: "campaign-status-1",
+    title: "Campaign Performance",
+    description:
+      "Track live campaign activity, funding pace, and performance trends.",
+    status: "healthy",
+    totalCampaigns: 612,
+    trendLabel: "+9.3% growth in live campaign engagement",
+  },
+  {
+    id: "campaign-status-2",
+    title: "Approval Workflow",
+    description:
+      "Monitor newly submitted campaigns and review turnaround speed.",
+    status: "warning",
+    totalCampaigns: 48,
+    trendLabel: "18 campaigns need priority review today",
+  },
+  {
+    id: "campaign-status-3",
+    title: "Backing & Payments",
+    description:
+      "Review backing activity, payment success, and contribution history signals.",
+    status: "healthy",
+    totalCampaigns: 4280,
+    trendLabel: "Payment completion rate stable at 97.8%",
+  },
+  {
+    id: "campaign-status-4",
+    title: "Reviews & Community Signals",
+    description:
+      "Observe review volume, gratitude wall activity, and backer interactions.",
+    status: "healthy",
+    totalCampaigns: 12906,
+    trendLabel: "Backer review activity up 11.6% this week",
+  },
+];
+
+export const campaignApprovalQueue: CampaignApprovalItem[] = [
+  {
+    id: "APP-5001",
+    campaignTitle: "EcoBottle Expansion",
+    brandName: "GreenFlow Studio",
+    goalAmount: 50000,
+    durationDays: 30,
+    category: "Sustainability",
+    submittedAt: "2026-04-02T08:10:00Z",
+    priority: "high",
+  },
+  {
+    id: "APP-5002",
+    campaignTitle: "Smart Desk Pro Launch",
+    brandName: "Nova Works",
+    goalAmount: 75000,
+    durationDays: 21,
+    category: "Technology",
+    submittedAt: "2026-04-02T08:40:00Z",
+    priority: "medium",
+  },
+  {
+    id: "APP-5003",
+    campaignTitle: "Artisan Candle Series",
+    brandName: "Luma Living",
+    goalAmount: 18000,
+    durationDays: 14,
+    category: "Lifestyle",
+    submittedAt: "2026-04-02T09:25:00Z",
+    priority: "low",
+  },
+  {
+    id: "APP-5004",
+    campaignTitle: "Urban Mobility Kit",
+    brandName: "Orbit Labs",
+    goalAmount: 120000,
+    durationDays: 30,
+    category: "Mobility",
+    submittedAt: "2026-04-02T10:05:00Z",
+    priority: "high",
+  },
+];
+
+export const campaignActivityRows: CampaignActivityRow[] = [
+  {
+    id: "CMP-6001",
+    campaignTitle: "EcoBottle Expansion",
+    brandName: "GreenFlow Studio",
+    goalAmount: 50000,
+    amountRaised: 38250,
+    backerCount: 842,
+    progressPercent: 76.5,
+    createdAt: "2026-04-02T08:20:00Z",
+    status: "live",
+  },
+  {
+    id: "CMP-6002",
+    campaignTitle: "Smart Desk Pro Launch",
+    brandName: "Nova Works",
+    goalAmount: 75000,
+    amountRaised: 12250,
+    backerCount: 194,
+    progressPercent: 16.3,
+    createdAt: "2026-04-02T09:00:00Z",
+    status: "review",
+  },
+  {
+    id: "CMP-6003",
+    campaignTitle: "Creator Camera Rig",
+    brandName: "Luxe Creations",
+    goalAmount: 95000,
+    amountRaised: 94800,
+    backerCount: 1104,
+    progressPercent: 99.8,
+    createdAt: "2026-04-02T09:35:00Z",
+    status: "live",
+  },
+  {
+    id: "CMP-6004",
+    campaignTitle: "Artisan Candle Series",
+    brandName: "Luma Living",
+    goalAmount: 18000,
+    amountRaised: 18000,
+    backerCount: 420,
+    progressPercent: 100,
+    createdAt: "2026-04-02T10:05:00Z",
+    status: "completed",
+  },
+  {
+    id: "CMP-6005",
+    campaignTitle: "Urban Mobility Kit",
+    brandName: "Orbit Labs",
+    goalAmount: 120000,
+    amountRaised: 0,
+    backerCount: 0,
+    progressPercent: 0,
+    createdAt: "2026-04-02T10:40:00Z",
+    status: "pending",
+  },
+  {
+    id: "CMP-6006",
+    campaignTitle: "Wellness Starter Box",
+    brandName: "Nova Studio",
+    goalAmount: 40000,
+    amountRaised: 6250,
+    backerCount: 86,
+    progressPercent: 15.6,
+    createdAt: "2026-04-02T11:10:00Z",
+    status: "flagged",
+  },
+];
